@@ -1,7 +1,8 @@
 import { npubEncode, verifyEvent } from "../vendor/nostr-tools.min.mjs";
 import { sha256Hex, authHeader, upload, hasBlob } from "./blossom.js";
+import { sendToRelay, fetchEvents } from "./nostr-relay.js";
 import {
-  CATALOG_KIND, CATALOG_D_TAG, CATALOG_RELAYS, catalogPubkey, fetchNostrCatalog,
+  CATALOG_KIND, CATALOG_D_TAG, CATALOG_RELAYS, INBOX_RELAYS, catalogPubkey, fetchNostrCatalog,
 } from "./nostr-catalog.js";
 
 const $ = (id) => document.getElementById(id);
@@ -51,7 +52,8 @@ function connected(pubkey, how) {
   } else {
     $("who").textContent = `Conectado com a chave do projeto (${short(npub)}, ${how}).`;
   }
-  $("publish").disabled = $("publishProfile").disabled = !(connectedKey && projectKey);
+  $("publish").disabled = $("publishProfile").disabled = $("publishInbox").disabled = $("readFeedback").disabled
+    = !(connectedKey && projectKey);
   updateSiteButton();
 }
 
@@ -63,7 +65,10 @@ $("connect").onclick = async () => {
   }
   try {
     const pubkey = await window.nostr.getPublicKey();
-    signer = { signEvent: (t) => window.nostr.signEvent(t) };
+    signer = {
+      signEvent: (t) => window.nostr.signEvent(t),
+      nip44Decrypt: (pubkey, text) => window.nostr.nip44.decrypt(pubkey, text),
+    };
     connected(pubkey, "extensão");
   } catch (e) {
     $("who").textContent = `A extensão recusou ou falhou: ${e?.message || e}`;
@@ -80,7 +85,8 @@ $("connectAmber").onclick = async () => {
   const sk = generateSecretKey();
   const uri = createNostrConnectURI({
     clientPubkey: getPublicKey(sk), relays: CONNECT_RELAYS, secret: Math.random().toString(36).slice(2, 12),
-    perms: [`sign_event:${CATALOG_KIND}`, "sign_event:0", "sign_event:24242", "sign_event:15128", "sign_event:10002"],
+    perms: [`sign_event:${CATALOG_KIND}`, "sign_event:0", "sign_event:24242", "sign_event:15128", "sign_event:10002",
+      "sign_event:10050", "nip44_decrypt"],
     name: "Satslodeon (publicação)",
   });
   $("amber").hidden = false;
@@ -103,23 +109,6 @@ $("connectAmber").onclick = async () => {
     if (active) $("who").textContent = `Não deu certo: ${e?.message || "conexão recusada"}. Tente de novo.`;
   }
 };
-
-// Sends the event to one relay and waits for its OK (accepted or refused, with the reason).
-function sendToRelay(url, event, timeoutMs = 8000) {
-  return new Promise((resolve) => {
-    let ws;
-    const end = (ok, msg) => { clearTimeout(timer); try { ws.close(); } catch {} resolve({ ok, msg }); };
-    const timer = setTimeout(() => end(false, "sem resposta"), timeoutMs);
-    try { ws = new WebSocket(url); } catch (e) { end(false, String(e)); return; }
-    ws.onopen = () => ws.send(JSON.stringify(["EVENT", event]));
-    ws.onerror = () => end(false, "falha na conexão");
-    ws.onmessage = (m) => {
-      let data;
-      try { data = JSON.parse(m.data); } catch { return; }
-      if (data[0] === "OK" && data[1] === event.id) end(data[2], data[3] || "");
-    };
-  });
-}
 
 // Signs the template with the connected key and sends it to the relays, logging each answer.
 async function signAndSend(template, relays, logId, clear = true) {
@@ -237,7 +226,7 @@ $("publishProfile").onclick = async () => {
 const SITE_KIND = 15128;
 const SITE_SERVERS = ["https://nostr.download", "https://blossom.band", "https://cdn.hzrd149.com",
   "https://blossom.f7z.io", "https://blossom.primal.net"];
-const GATEWAYS = ["nsite.lol"];
+const GATEWAYS = ["nsite.lol", "nsite.run"]; // nsite.lol caches the file list for a long time; nsite.run updates fast
 const HASH_BATCH = 25; // hashes per Blossom authorization
 const PARALLEL = 3;
 let siteFiles = []; // [{ file, path, hash }]
@@ -368,4 +357,43 @@ $("publishSite").onclick = async () => {
     }
   }
   updateSiteButton();
+};
+
+// ---------- Testers' feedback (NIP-17 private messages to the project key) ----------
+$("publishInbox").onclick = async () => {
+  $("publishInbox").disabled = true;
+  line("feedbackLog", "Caixa de entrada (kind 10050):");
+  await signAndSend({ kind: 10050, tags: INBOX_RELAYS.map((r) => ["relay", r]), content: "" }, PROFILE_RELAYS, "feedbackLog", false);
+  $("publishInbox").disabled = false;
+};
+
+// Gift wrap (1059) → seal (13, signed by the sender) → message (14). Both layers are decrypted by the project key.
+async function openMessage(wrap) {
+  const seal = JSON.parse(await signer.nip44Decrypt(wrap.pubkey, wrap.content));
+  if (seal.kind !== 13 || !verifyEvent(seal)) throw new Error("selo inválido");
+  const msg = JSON.parse(await signer.nip44Decrypt(seal.pubkey, seal.content));
+  if (msg.pubkey !== seal.pubkey) throw new Error("remetente não confere");
+  return msg;
+}
+
+$("readFeedback").onclick = async () => {
+  $("readFeedback").disabled = true;
+  $("feedbackLog").replaceChildren();
+  $("feedback").replaceChildren();
+  // Wraps carry a random date up to 2 days in the past, so no "since" filter: fetch them all.
+  const wraps = await fetchEvents(INBOX_RELAYS, { kinds: [1059], "#p": [projectKey], limit: 500 });
+  line("feedbackLog", `${wraps.length} mensagem(ns) nos relays. Aprove a decifragem no Amber…`);
+  const opened = [];
+  let failed = 0;
+  for (const wrap of wraps) {
+    try { opened.push(await openMessage(wrap)); } catch { failed++; }
+  }
+  opened.sort((a, b) => b.created_at - a.created_at);
+  for (const msg of opened) {
+    const box = Object.assign(document.createElement("div"), { className: "opinion" });
+    box.append(Object.assign(document.createElement("b"), { textContent: when(msg.created_at) }), msg.content);
+    $("feedback").append(box);
+  }
+  line("feedbackLog", `${opened.length} lida(s)${failed ? `, ${failed} não decifrada(s)` : ""}.`, opened.length ? "ok" : "");
+  $("readFeedback").disabled = false;
 };

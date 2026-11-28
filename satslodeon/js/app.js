@@ -71,6 +71,7 @@ function renderHome() {
     el("h2", { className: "section-title" }, T.productions),
     el("div", { className: "carousel" }, ...cards),
     getAppBox(),
+    el("a", { className: "footer-link", href: "opiniao.html" }, T.feedbackLink),
     el("a", { className: "footer-link", href: "publicar-obra.html" }, T.publishWorkLink),
     el("a", { className: "footer-link", href: "regras.html" }, T.rulesLink),
     el("div", { className: "goal" }, el("div", { className: "goal-inner" },

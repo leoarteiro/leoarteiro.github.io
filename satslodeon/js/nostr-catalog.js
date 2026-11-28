@@ -15,6 +15,10 @@ export const CATALOG_RELAYS = [
   "wss://relay.snort.social",
 ];
 
+// Where testers' private feedback (NIP-17 messages to the project key) is sent and read.
+// Published as the key's kind 10050 list so that Nostr apps also deliver messages there.
+export const INBOX_RELAYS = ["wss://nos.lol", "wss://relay.primal.net", "wss://nostr.mom", "wss://relay.damus.io"];
+
 export const catalogPubkey = () => (CATALOG_NPUB ? nip19Decode(CATALOG_NPUB).data : null);
 
 // Once one relay answered, wait this long for the others (one of them may have a newer version).

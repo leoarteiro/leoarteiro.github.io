@@ -15,3 +15,5 @@
   publicado no Nostr.
 - `nostr-connect.min.mjs`: nostr-tools 2.26.1 (mesma licença), pacote separado com `BunkerSigner` e
   `createNostrConnectURI` (NIP-46) para a página de publicação assinar pelo Amber. Fica fora do app.
+- `nostr-dm.min.mjs`: nostr-tools 2.26.1 (mesma licença), pacote com `generateSecretKey` e `wrapEvent` (NIP-17): a página de
+  opinião envia a mensagem criptografada para a chave do projeto, assinada por uma chave descartável.

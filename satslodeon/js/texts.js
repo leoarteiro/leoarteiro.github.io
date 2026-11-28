@@ -33,6 +33,7 @@ export const T = {
   sourceP2P: (peers, share) => `fonte: P2P · ${peers} conexões · ${share}% de outros espectadores`,
   publishWorkLink: "Quero publicar minha obra",
   rulesLink: "Regras e privacidade",
+  feedbackLink: "💬 Dar opinião sobre o beta",
   getAppTitle: "📱 App para Android",
   getAppZapstore: "Instalar pelo Zapstore",
   getAppZapstoreDetail: "recebe as atualizações sozinho",

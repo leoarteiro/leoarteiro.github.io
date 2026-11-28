@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121212">
+  <title>Dar opinião · Satslodeon</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .wrap { max-width: 640px; margin: 0 auto; padding: 16px 16px 48px; }
+    .step { background: var(--surface); border-radius: var(--radius); padding: 16px; margin-top: 14px; }
+    .step h2 { margin: 0 0 8px; font-size: 17px; }
+    .step p { color: var(--muted); font-size: 14px; margin: 0 0 10px; line-height: 1.5; }
+    fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+    legend, .q { display: block; font-size: 15px; margin-bottom: 8px; color: var(--text); }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choices label { display: flex; align-items: center; gap: 6px; background: var(--surface-2); border-radius: 999px;
+      padding: 8px 12px; font-size: 14px; cursor: pointer; }
+    .choices input { width: auto; margin: 0; }
+    textarea { width: 100%; min-height: 80px; box-sizing: border-box; }
+    .check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--muted); }
+    .check input { width: auto; margin-top: 3px; }
+    .ok { color: #7bd88f; } .bad { color: var(--danger); }
+    a { color: var(--accent); }
+  </style>
+  <script type="module" src="js/opiniao.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <a href="./">← Voltar ao Satslodeon</a>
+    <h1>Dar opinião</h1>
+    <p style="color:var(--muted)">O Satslodeon está em teste, e a sua opinião decide o que melhorar. Leva uns 2 minutos e todas as perguntas são opcionais.</p>
+
+    <form id="form">
+      <section class="step">
+        <fieldset>
+          <legend>Como você usou o Satslodeon?</legend>
+          <div class="choices">
+            <label><input type="radio" name="how" value="App pelo Zapstore">App pelo Zapstore</label>
+            <label><input type="radio" name="how" value="App (APK baixado)">App (APK baixado)</label>
+            <label><input type="radio" name="how" value="Site no celular">Site no celular</label>
+            <label><input type="radio" name="how" value="Site no computador">Site no computador</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Os vídeos tocaram bem?</legend>
+          <div class="choices">
+            <label><input type="radio" name="play" value="Sim, sem travar">Sim, sem travar</label>
+            <label><input type="radio" name="play" value="Tocaram, mas travaram às vezes">Travaram às vezes</label>
+            <label><input type="radio" name="play" value="Demoraram muito para começar">Demoraram para começar</label>
+            <label><input type="radio" name="play" value="Não tocaram">Não tocaram</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>De 1 a 5, quanto foi fácil de usar?</legend>
+          <div class="choices">
+            <label><input type="radio" name="easy" value="1">1</label><label><input type="radio" name="easy" value="2">2</label>
+            <label><input type="radio" name="easy" value="3">3</label><label><input type="radio" name="easy" value="4">4</label>
+            <label><input type="radio" name="easy" value="5">5</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Você apoiaria (ou apoiou) uma obra com sats?</legend>
+          <div class="choices">
+            <label><input type="radio" name="sats" value="Já apoiei">Já apoiei</label>
+            <label><input type="radio" name="sats" value="Apoiaria">Apoiaria</label>
+            <label><input type="radio" name="sats" value="Não sei como">Não sei como</label>
+            <label><input type="radio" name="sats" value="Não apoiaria">Não apoiaria</label>
+          </div>
+        </fieldset>
+        <label class="q" for="liked">Do que você mais gostou?</label>
+        <textarea id="liked" maxlength="2000"></textarea>
+        <label class="q" for="problems" style="margin-top:14px">Algo deu errado ou ficou confuso?</label>
+        <textarea id="problems" maxlength="2000" placeholder="Conte o que aconteceu e em que tela."></textarea>
+        <label class="q" for="ideas" style="margin-top:14px">Que obra, recurso ou mudança você gostaria de ver?</label>
+        <textarea id="ideas" maxlength="2000"></textarea>
+        <label class="q" for="contact" style="margin-top:14px">Quer resposta? Deixe um contato (opcional)</label>
+        <input id="contact" maxlength="200" placeholder="Sua npub, @ de rede social ou e-mail">
+      </section>
+
+      <section class="step">
+        <label class="check"><input type="checkbox" id="tech" checked>
+          <span>Incluir informações técnicas (app ou site, navegador, tamanho da tela e tipo de conexão) para ajudar a achar problemas.</span></label>
+        <p style="margin-top:12px">A mensagem vai <b>criptografada</b> pela rede Nostr: só o Satslodeon consegue ler. Ela não leva seu nome nem conta,
+          só o que você escrever. <a href="regras.html">Regras e privacidade</a>.</p>
+        <div class="actions"><button class="btn" id="send" type="submit">Enviar opinião</button></div>
+        <p id="status" style="margin-top:10px"></p>
+      </section>
+    </form>
+  </div>
+</body>
+</html>
