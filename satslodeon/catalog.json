@@ -1,7 +1,7 @@
 {
   "lightningAddress": "leoarteiro04@zbd.gg",
   "goal": {
-    "label": "Financie as próximas produções e tenha seu nome nos créditos",
+    "label": "🛠️ Em teste: o próximo filme ainda será definido. Até lá, os apoios mantêm o Satslodeon no ar.",
     "raisedSats": 0,
     "targetSats": 100000
   },
@@ -44,13 +44,18 @@
     {
       "id": "bunny",
       "title": "Big Buck Bunny",
-      "description": "Blender Foundation.",
+      "description": "Blender Foundation, 2008 · CC BY (studio.blender.org).",
       "video": {
         "sha256": null,
         "ext": ".mp4",
         "fallback": [
           "https://storage.googleapis.com/exoplayer-test-media-0/BigBuckBunny_320x180.mp4"
-        ]
+        ],
+        "hls": {
+          "sha256": "e05322684621731d3c5f293d0c9909409dd0d6b7b2e01b5d9b2abdf48bd8d3d5",
+          "ext": ".m3u8",
+          "fallback": []
+        }
       },
       "poster": {
         "sha256": "ddf3c37e2c7418d2c00f9543e8bad1b823a8e267ddb737e1a209766fc26beb6d",
