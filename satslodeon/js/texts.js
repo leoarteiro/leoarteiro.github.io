@@ -32,6 +32,7 @@ export const T = {
     `fonte: HLS ${height ? height + "p" : ""} · ${host}${p2pShare ? ` · ${p2pShare}% de outros espectadores` : ""}`,
   sourceP2P: (peers, share) => `fonte: P2P · ${peers} conexões · ${share}% de outros espectadores`,
   publishWorkLink: "Quero publicar minha obra",
+  rulesLink: "Regras e privacidade",
   getAppTitle: "📱 App para Android",
   getAppZapstore: "Instalar pelo Zapstore",
   getAppZapstoreDetail: "recebe as atualizações sozinho",

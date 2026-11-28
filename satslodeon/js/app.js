@@ -72,6 +72,7 @@ function renderHome() {
     el("div", { className: "carousel" }, ...cards),
     getAppBox(),
     el("a", { className: "footer-link", href: "publicar-obra.html" }, T.publishWorkLink),
+    el("a", { className: "footer-link", href: "regras.html" }, T.rulesLink),
     el("div", { className: "goal" }, el("div", { className: "goal-inner" },
       el("p", {}, label), bar,
       el("div", { className: "row" },

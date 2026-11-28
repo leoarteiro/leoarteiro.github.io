@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121212">
+  <title>Regras e privacidade · Satslodeon</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .wrap { max-width: 640px; margin: 0 auto; padding: 16px 16px 48px; }
+    .step { background: var(--surface); border-radius: var(--radius); padding: 16px; margin-top: 14px; }
+    .step h2 { margin: 0 0 8px; font-size: 17px; }
+    .step p, .step li { color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .step p { margin: 0 0 10px; }
+    .step ul, .step ol { margin: 0 0 10px; padding-left: 20px; }
+    .step li { margin-bottom: 6px; }
+    .step b { color: var(--text); }
+    .notice { border-left: 4px solid var(--accent); }
+    code { word-break: break-all; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="./">← Voltar ao Satslodeon</a>
+    <h1>Regras e privacidade</h1>
+    <p style="color:var(--muted)">O resumo: você assiste sem conta, nós não guardamos dados seus, e quem publica uma obra responde por ela.
+      Usar o Satslodeon significa concordar com o que está nesta página.</p>
+
+    <section class="step notice">
+      <h2>Versão beta</h2>
+      <p>Esta é a primeira versão destas regras, de <b>28/11/2026</b>. Ela será revisada antes de abrirmos para obras de outros criadores.
+        Quando mudar, a data acima muda junto e avisamos no site.</p>
+    </section>
+
+    <section class="step">
+      <h2>1. O que é o Satslodeon</h2>
+      <p>Uma <b>vitrine com curadoria</b> de cinema e animação independentes, mantida por um desenvolvedor independente no Brasil.
+        O público pode apoiar as obras com sats, pela rede Lightning.</p>
+      <p>O Satslodeon funciona sobre <b>redes abertas</b> que não pertencem a ninguém:</p>
+      <ul>
+        <li>os vídeos ficam em servidores <b>Blossom</b> e no Internet Archive;</li>
+        <li>o catálogo fica em <b>relays Nostr</b>, assinado pela chave do projeto;</li>
+        <li>no Wi-Fi, espectadores trocam pedaços de vídeo entre si (<b>P2P</b>). Nos dados móveis, o app só baixa e não envia.</li>
+      </ul>
+      <p>A identidade do projeto é a chave Nostr
+        <code>npub1k8jvsg4aqujwkfeahwex4zvvjlafwy2xq2rlrd5688qpegvprd0qdxum79</code>.</p>
+    </section>
+
+    <section class="step">
+      <h2>2. Seus dados</h2>
+      <p><b>Não há conta, cadastro, cookies de rastreamento nem medição de uso.</b> O Satslodeon não tem servidor próprio que guarde dados de quem assiste.</p>
+      <p>O que acontece, para tudo funcionar:</p>
+      <ul>
+        <li><b>Seu endereço IP</b> fica visível para os serviços que o app e o site acessam: a hospedagem do site (GitHub Pages ou um gateway nsite),
+          os servidores de vídeo, os relays Nostr, os rastreadores P2P e, no Wi-Fi, os outros espectadores com quem você troca pedaços de vídeo.
+          Cada um desses serviços tem as próprias regras.</li>
+        <li>No seu aparelho, o site guarda uma cópia das próprias páginas para abrir mais rápido e funcionar sem internet.
+          Para apagar essa cópia, limpe os dados do site no navegador ou desinstale o app.</li>
+        <li><b>Ao apoiar com sats</b>, o valor e, se você preencher, o nome e a mensagem vão para o serviço que gera a cobrança Lightning do destinatário (hoje, o ZBD).
+          O pagamento sai da sua carteira: o Satslodeon não vê nem guarda os dados dela.</li>
+      </ul>
+      <p>Como não guardamos dados seus, não há o que apagar do nosso lado. Dúvidas sobre dados: fale com o projeto (seção 7).</p>
+    </section>
+
+    <section class="step">
+      <h2>3. Apoios em sats</h2>
+      <ul>
+        <li>O apoio vai <b>direto para a carteira mostrada</b> antes do pagamento (hoje, a do projeto). Confira antes de pagar.</li>
+        <li>É <b>voluntário e não tem reembolso</b>: não compra a obra e não dá direito a contrapartida, a não ser quando uma recompensa
+          estiver anunciada (por exemplo, nome nos créditos).</li>
+        <li>Cada pessoa responde pelas próprias obrigações fiscais.</li>
+      </ul>
+    </section>
+
+    <section class="step">
+      <h2>4. Obras e criadores</h2>
+      <p>Só entram no catálogo obras escolhidas pela curadoria. Quem envia ou autoriza uma obra <b>declara</b> que:</p>
+      <ul>
+        <li>é o autor ou tem todos os direitos sobre ela e sobre <b>tudo o que ela contém</b>: imagens, <b>músicas</b>, vozes e trechos de terceiros;</li>
+        <li>tem a <b>autorização de imagem e voz</b> de quem aparece;</li>
+        <li><b>responde pelo conteúdo</b> da obra perante terceiros.</li>
+      </ul>
+      <p>O criador <b>continua dono da obra</b> e autoriza o Satslodeon a exibi-la, guardá-la, espelhá-la e divulgá-la (inclusive capa e trechos)
+        enquanto ela estiver no catálogo. Ele pode pedir a retirada quando quiser. Obras com licença livre (como Creative Commons) seguem também essa licença.</p>
+      <p><b>Não aceitamos:</b> conteúdo sem direitos autorais ou de imagem; qualquer exploração ou sexualização de crianças e adolescentes
+        (que será denunciada às autoridades); pornografia; ódio, discriminação ou incitação à violência; golpes, vírus e crimes; dados pessoais de terceiros sem autorização.</p>
+    </section>
+
+    <section class="step">
+      <h2>5. Denúncias e retirada</h2>
+      <p>Se uma obra viola seus direitos ou a lei, mande uma mensagem ao projeto (seção 7) informando a obra, o motivo e,
+        se for direito autoral, a prova de que você é o titular.</p>
+      <ol>
+        <li>Analisamos o pedido e podemos <b>tirar a obra do catálogo</b> enquanto analisamos.</li>
+        <li>O criador é avisado e pode responder.</li>
+        <li>Guardamos o registro dos pedidos e das decisões. Ordens judiciais são cumpridas.</li>
+      </ol>
+      <p><b>O limite da descentralização:</b> nós retiramos a obra do <b>nosso catálogo</b> e dos servidores que controlamos. Cópias guardadas por
+        terceiros (outros servidores Blossom, a rede P2P, outros apps) estão fora do nosso controle. Quando possível, indicamos a quem pedir.</p>
+    </section>
+
+    <section class="step">
+      <h2>6. Sem garantias</h2>
+      <p>O Satslodeon é oferecido <b>como está</b>, em fase de testes. Ele depende de servidores e redes de terceiros, que podem ficar fora do ar,
+        mudar ou apagar arquivos. Nada aqui tira direitos que a lei garante a você.</p>
+    </section>
+
+    <section class="step">
+      <h2>7. Contato</h2>
+      <p>O contato é feito <b>só pelo Nostr</b>: mande uma mensagem direta ao perfil do projeto, em qualquer app Nostr (Primal, Damus, Amethyst…).</p>
+      <p><a href="https://njump.me/npub1k8jvsg4aqujwkfeahwex4zvvjlafwy2xq2rlrd5688qpegvprd0qdxum79" target="_blank" rel="noopener">Satslodeon no Nostr</a></p>
+    </section>
+  </div>
+</body>
+</html>
