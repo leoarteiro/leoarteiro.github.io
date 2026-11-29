@@ -66,6 +66,50 @@
       }
     },
     {
+      "id": "sintel",
+      "title": "Sintel",
+      "description": "Blender Foundation, 2010 · CC BY (studio.blender.org). Legendado em português.",
+      "video": {
+        "sha256": null,
+        "ext": ".mp4",
+        "fallback": [],
+        "hls": {
+          "sha256": "b20e2ca66073126deadb31ccff2900aca2c483780bdee23517c6606de6888be2",
+          "ext": ".m3u8",
+          "fallback": []
+        }
+      },
+      "poster": {
+        "sha256": "2db0031f33505b7a0c32fed363ae9075c1ae8ab648179de5ccb4c3e4ca1f86e4",
+        "ext": ".webp",
+        "fallback": [
+          "posters/sintel.webp"
+        ]
+      }
+    },
+    {
+      "id": "viagem-a-lua",
+      "title": "Viagem à Lua",
+      "description": "Georges Méliès, 1902 · domínio público. Filme mudo.",
+      "video": {
+        "sha256": null,
+        "ext": ".mp4",
+        "fallback": [],
+        "hls": {
+          "sha256": "d44e65ee46023bd14abf7783dac201ea6b0b3d8c884b72fe15a65b2d564a47c1",
+          "ext": ".m3u8",
+          "fallback": []
+        }
+      },
+      "poster": {
+        "sha256": "becad5eeb8dad0b302a2af1b9e6287b3b68fc2dae5dcd8a17743b2f9ad3203fb",
+        "ext": ".webp",
+        "fallback": [
+          "posters/viagem-a-lua.webp"
+        ]
+      }
+    },
+    {
       "id": "descarga",
       "title": "Descarga",
       "description": "Curta.",
