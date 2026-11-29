@@ -19,10 +19,15 @@ function line(list, text, cls = "") {
   return li;
 }
 
-const catalog = await (await fetch("catalog.json", { cache: "no-cache" })).json();
-const content = JSON.stringify(catalog);
-$("summary").textContent = `${catalog.works.length} obra(s): ${catalog.works.map((w) => w.title).join(", ")}. `
-  + `${(content.length / 1024).toFixed(1)} KB.`;
+// Read again right before publishing: the page may have been open since an older catalog.json.
+async function loadCatalogFile() {
+  const catalog = await (await fetch("catalog.json", { cache: "no-store" })).json();
+  const text = JSON.stringify(catalog);
+  $("summary").textContent = `${catalog.works.length} obra(s): ${catalog.works.map((w) => w.title).join(", ")}. `
+    + `${(text.length / 1024).toFixed(1)} KB.`;
+  return text;
+}
+let content = await loadCatalogFile();
 
 if (!projectKey) {
   line("compare", "A chave do projeto ainda não está definida (CATALOG_NPUB em js/nostr-catalog.js).", "bad");
@@ -136,6 +141,7 @@ async function signAndSend(template, relays, logId, clear = true) {
 
 $("publish").onclick = async () => {
   $("publish").disabled = true;
+  content = await loadCatalogFile();
   const event = await signAndSend({
     kind: CATALOG_KIND, tags: [["d", CATALOG_D_TAG], ["alt", "Catálogo de obras do Satslodeon"]], content,
   }, CATALOG_RELAYS, "log");
@@ -156,8 +162,8 @@ $("publish").onclick = async () => {
 // ---------- Project profile (kind 0) ----------
 // purplepag.es only keeps profiles and relay lists; clients use it to find them.
 const PROFILE_RELAYS = [...CATALOG_RELAYS, "wss://purplepag.es"];
-const profile = await (await fetch("profile.json", { cache: "no-cache" })).json();
-const profileContent = JSON.stringify(profile);
+let profile = await (await fetch("profile.json", { cache: "no-store" })).json();
+let profileContent = JSON.stringify(profile);
 
 function showProfile() {
   const box = $("profilePreview");
@@ -211,6 +217,9 @@ if (projectKey) {
 
 $("publishProfile").onclick = async () => {
   $("publishProfile").disabled = true;
+  profile = await (await fetch("profile.json", { cache: "no-store" })).json();  // the file may have changed
+  profileContent = JSON.stringify(profile);
+  showProfile();
   const event = await signAndSend({ kind: 0, tags: [], content: profileContent }, PROFILE_RELAYS, "profileLog");
   if (event) {
     const got = await fetchProfile();

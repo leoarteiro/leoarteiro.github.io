@@ -69,7 +69,7 @@ function renderHome() {
       el("h1", {}, "Sats", el("span", {}, "lodeon")), el("p", {}, T.tagline)),
     el("div", { className: "notice" }, T.testNotice, el("small", {}, T.testNoticeDetail)),
     el("h2", { className: "section-title" }, T.productions),
-    el("div", { className: "carousel" }, ...cards),
+    el("div", { className: "works" }, ...cards),
     getAppBox(),
     el("a", { className: "footer-link", href: "opiniao.html" }, T.feedbackLink),
     el("a", { className: "footer-link", href: "publicar-obra.html" }, T.publishWorkLink),
