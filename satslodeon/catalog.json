@@ -114,11 +114,15 @@
       "title": "Descarga",
       "description": "Curta.",
       "video": {
-        "sha256": null,
+        "sha256": "ae8a6238871f3f5c4c5ba41ce7563676ff5fc5010c84e07149096decc42baa97",
         "ext": ".mp4",
-        "fallback": [
-          "https://jcyabbzpkjqgojybtumy.supabase.co/storage/v1/object/public/episodes/descarga.mp4"
-        ]
+        "fallback": [],
+        "torrent": "https://blossom.primal.net/88fe2e98175836282ee56892641fe470f95a369a9da2152573b4c560a5c8b3f7",
+        "hls": {
+          "sha256": "788c8c70cb7c177e8f7fdfe21f0096223eab45995fee196e87bd5d6203e8d87d",
+          "ext": ".m3u8",
+          "fallback": []
+        }
       },
       "poster": {
         "sha256": "85ee6d488c6f3b0779e864474c9f7c8c55921c836122e210b4d4f70c0b64c106",

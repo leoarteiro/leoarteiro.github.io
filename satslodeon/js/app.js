@@ -143,6 +143,19 @@ function renderFeed(startIndex) {
   const back = el("button", { className: "back", onclick: () => (location.hash = "#/") }, "← " + T.back);
   app.replaceChildren(feed, back);
 
+  // While a video plays, the overlay (title, support button) and the back button fade out after
+  // a few seconds without movement; moving the mouse, touching or pausing brings them back.
+  let idleTimer;
+  const wake = () => {
+    feed.classList.remove("idle");
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      if (slides.some((s) => !s.video.paused)) feed.classList.add("idle");
+    }, 3000);
+  };
+  for (const type of ["pointermove", "pointerdown", "keydown", "scroll"]) feed.addEventListener(type, wake, { passive: true });
+  for (const s of slides) for (const type of ["play", "pause"]) s.video.addEventListener(type, wake);
+
   const observer = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) { target.hide(); continue; }

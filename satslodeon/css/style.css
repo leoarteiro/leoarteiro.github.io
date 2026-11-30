@@ -64,6 +64,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .slide .overlay { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 16px calc(110px + env(safe-area-inset-bottom));
   background: linear-gradient(transparent, rgba(0,0,0,.8)); pointer-events: none; z-index: 1; }
 .slide .overlay > * { pointer-events: auto; }
+.slide .overlay, .back { transition: opacity .4s; }
+.feed.idle { cursor: none; }
+.feed.idle .overlay, .feed.idle ~ .back { opacity: 0; }
+.feed.idle .overlay > *, .feed.idle ~ .back { pointer-events: none; }
 .slide h2 { margin: 0; font-size: 20px; }
 .slide p { margin: 4px 0 12px; color: #ddd; font-size: 14px; }
 .slide .src { font-size: 11px; color: #aaa; }
