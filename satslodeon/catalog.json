@@ -6,9 +6,9 @@
     "targetSats": 100000
   },
   "android": {
-    "version": "0.1.3-beta",
+    "version": "0.1.4-beta",
     "zapstore": "https://zapstore.dev/apps/com.leoarteiro.satslodeon",
-    "apk": "https://cdn.zapstore.dev/3e8acfb9c8614eb9eee66d4249b81d62c69827cbdf663f66dc85e528dbe7258a.apk",
+    "apk": "https://cdn.zapstore.dev/51e6c4050435c1519876b801f5350dbb15c7cd44c81d6d43c9db014467a96dc0.apk",
     "certificateSha256": "b2d957c8518e9e2a1155361654dcbadaadd532e50878e88a890c07ecf3a4996e"
   },
   "blossomServers": [
