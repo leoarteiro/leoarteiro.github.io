@@ -6,9 +6,9 @@
     "targetSats": 100000
   },
   "android": {
-    "version": "0.1.4-beta",
+    "version": "0.1.5-beta",
     "zapstore": "https://zapstore.dev/apps/com.leoarteiro.satslodeon",
-    "apk": "https://cdn.zapstore.dev/51e6c4050435c1519876b801f5350dbb15c7cd44c81d6d43c9db014467a96dc0.apk",
+    "apk": "https://cdn.zapstore.dev/c35678e610448eebe0ce1dfcf3a34c9e700ea898dd81e6951401a93a730d8a78.apk",
     "certificateSha256": "b2d957c8518e9e2a1155361654dcbadaadd532e50878e88a890c07ecf3a4996e"
   },
   "blossomServers": [
@@ -16,6 +16,10 @@
     "https://nostr.download",
     "https://blossom.band"
   ],
+  "stats": {
+    "goatcounter": "https://leoferreira.goatcounter.com",
+    "since": "2026-12-01"
+  },
   "works": [
     {
       "id": "sita",

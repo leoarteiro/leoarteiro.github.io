@@ -3,6 +3,7 @@ import { resolveSources } from "./blossom.js";
 import { p2pSupported, playTorrent } from "./p2p.js";
 import { playHls } from "./hls-player.js";
 import { requestInvoice, hasWebLN, payWithWebLN } from "./lightning.js";
+import { trackViews, fetchViews, countedSince } from "./stats.js";
 
 const app = document.getElementById("app");
 const dialog = document.getElementById("donate");
@@ -51,10 +52,10 @@ function getAppBox() {
 
 function renderHome() {
   document.title = T.appName;
-  const cards = catalog.works.map((work, index) => {
+  const cards = catalog.works.map((work) => {
     const img = el("img", { alt: work.title, loading: "lazy" });
     attachSources(img, work.poster);
-    return el("button", { className: "card", onclick: () => (location.hash = `#/assistir/${index}`) },
+    return el("button", { className: "card", onclick: () => (location.hash = `#/assistir/${encodeURIComponent(work.id)}`) },
       el("div", { className: "poster" }, img, el("span", { className: "play", ariaHidden: "true" }, "▶")),
       el("div", { className: "info" }, el("b", {}, work.title), el("small", {}, work.description)));
   });
@@ -87,10 +88,17 @@ function renderFeed(startIndex) {
   const slides = catalog.works.map((work) => {
     const video = el("video", { controls: true, playsInline: true, preload: "none" });
     const src = el("div", { className: "src" });
+    const views = el("div", { className: "views" });
     const slide = el("section", { className: "slide" }, video,
       el("div", { className: "overlay" },
-        el("h2", {}, work.title), el("p", {}, work.description),
+        el("h2", {}, work.title), el("p", {}, work.description), views,
         el("button", { className: "btn", onclick: openDonate }, T.support), src));
+    trackViews(video, work, catalog.stats, isNativeApp);
+    // Shown once the slide is first loaded; hidden when the counter can't be reached.
+    slide.showViews = async () => {
+      const count = await fetchViews(work, catalog.stats);
+      if (count != null) views.textContent = T.views(count, countedSince(work, catalog.stats));
+    };
     video.addEventListener("allfailed", () => slide.append(el("div", { className: "err" }, T.errorVideo)));
     // Long films: HLS (pieces by hash on Blossom). Short films: torrent (P2P). Otherwise a plain file.
     const mode = work.video.hls ? "hls" : work.video.torrent && p2pSupported() ? "p2p" : "direct";
@@ -101,6 +109,7 @@ function renderFeed(startIndex) {
     slide.load = () => {
       if (slide.loaded) return;
       slide.loaded = true;
+      slide.showViews();
       if (mode === "direct") loadDirect(); // HLS and P2P start only when visible (see slide.show)
     };
     // HLS or P2P first; if it can't start in time, fall back to the direct Blossom/fallback URLs.
@@ -161,6 +170,9 @@ function renderFeed(startIndex) {
       if (!isIntersecting) { target.hide(); continue; }
       target.load();
       const i = slides.indexOf(target);
+      const work = catalog.works[i];
+      history.replaceState(null, "", `#/assistir/${encodeURIComponent(work.id)}`);
+      document.title = `${work.title} · ${T.appName}`;
       slides[i + 1]?.load(); // prefetch next work's metadata
       target.show();
     }
@@ -258,9 +270,15 @@ function showInvoice(invoice) {
 
 // ---------- Router ----------
 
+// Links use the work's id (#/assistir/descarga), so they survive changes in the catalog order;
+// old links by position (#/assistir/4) still open.
 function route() {
-  const match = location.hash.match(/^#\/assistir\/(\d+)/);
-  if (match) renderFeed(Number(match[1]));
+  const match = location.hash.match(/^#\/assistir\/([^/?#]+)/);
+  if (!match) return renderHome();
+  const key = decodeURIComponent(match[1]);
+  const index = catalog.works.findIndex((w) => w.id === key);
+  if (index >= 0) renderFeed(index);
+  else if (/^\d+$/.test(key) && catalog.works[Number(key)]) renderFeed(Number(key));
   else renderHome();
 }
 

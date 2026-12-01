@@ -31,6 +31,12 @@ export const T = {
   sourceHls: (height, host, p2pShare) =>
     `fonte: HLS ${height ? height + "p" : ""} · ${host}${p2pShare ? ` · ${p2pShare}% de outros espectadores` : ""}`,
   sourceP2P: (peers, share) => `fonte: P2P · ${peers} conexões · ${share}% de outros espectadores`,
+  views: (count, since) => {
+    const n = `${count.toLocaleString("pt-BR")} ${count === 1 ? "visualização" : "visualizações"}`;
+    if (!since) return `👁 ${n}`;
+    const [y, m, d] = since.split("-");
+    return `👁 ${n} desde ${d}/${m}/${y}`;
+  },
   publishWorkLink: "Quero publicar minha obra",
   rulesLink: "Regras e privacidade",
   feedbackLink: "💬 Dar opinião sobre o beta",

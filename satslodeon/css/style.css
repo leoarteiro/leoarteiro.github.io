@@ -70,6 +70,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .feed.idle .overlay > *, .feed.idle ~ .back { pointer-events: none; }
 .slide h2 { margin: 0; font-size: 20px; }
 .slide p { margin: 4px 0 12px; color: #ddd; font-size: 14px; }
+.slide .views { margin: -8px 0 12px; font-size: 13px; color: #ccc; }
+.slide .views:empty { display: none; }
 .slide .src { font-size: 11px; color: #aaa; }
 .slide .err { position: absolute; color: var(--danger); }
 .slide .unmute { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,.7); color: #fff; padding: 12px 18px; }
