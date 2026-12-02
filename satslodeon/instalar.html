@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121212">
+  <title>Instalar no computador · Satslodeon</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .wrap { max-width: 640px; margin: 0 auto; padding: 16px 16px 48px; }
+    .step { background: var(--surface); border-radius: var(--radius); padding: 16px; margin-top: 14px; }
+    .step h2 { margin: 0 0 8px; font-size: 17px; }
+    .step h3 { margin: 14px 0 6px; font-size: 15px; }
+    .step p, .step li { color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .step p { margin: 0 0 10px; }
+    .step ul, .step ol { margin: 0 0 10px; padding-left: 20px; }
+    .step li { margin-bottom: 6px; }
+    .step b { color: var(--text); }
+    .notice { border-left: 4px solid var(--accent); }
+    code { word-break: break-all; }
+    pre { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 13px; margin: 0 0 10px; }
+    pre code { word-break: normal; white-space: pre; }
+    a { color: var(--accent); }
+    #install-now { display: none; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="./">← Voltar ao Satslodeon</a>
+    <h1>Instalar no computador ou no Raspberry Pi</h1>
+    <p style="color:var(--muted)">O Satslodeon roda no navegador e pode virar um app de verdade no seu computador: ícone próprio,
+      janela só dele e atualizações automáticas. Não precisa baixar nenhum arquivo nem criar conta.</p>
+
+    <section class="step notice">
+      <h2>Instalar agora</h2>
+      <p>Se o seu navegador permitir, o botão abaixo aparece e instala o app com um clique.
+        Se ele não aparecer, siga o passo a passo do seu computador logo abaixo.</p>
+      <button id="install-now" class="btn">Instalar o Satslodeon</button>
+      <p id="installed-msg" style="display:none"><b>Pronto!</b> O Satslodeon está instalado. Procure o ícone no menu de aplicativos.</p>
+    </section>
+
+    <section class="step">
+      <h2>1. Windows, Linux ou Chromebook</h2>
+      <p>Use o <b>Chrome</b>, o <b>Edge</b> ou o <b>Brave</b>.</p>
+      <ol>
+        <li>Abra <a href="https://leoarteiro.github.io/satslodeon/">leoarteiro.github.io/satslodeon</a>.</li>
+        <li>Na barra de endereço, à direita, clique no ícone de <b>instalar</b> (um monitor com uma seta).
+          Se não encontrar, abra o menu <b>⋮</b> e procure <b>“Transmitir, salvar e compartilhar” → “Instalar página como app”</b>
+          (no Edge: <b>Aplicativos → Instalar este site como um aplicativo</b>).</li>
+        <li>Confirme em <b>Instalar</b>. O Satslodeon abre na própria janela e ganha um ícone no menu Iniciar, na área de trabalho ou na lista de aplicativos.</li>
+      </ol>
+      <p>O <b>Firefox</b> ainda não instala sites como app. Nele, o Satslodeon funciona normalmente: basta salvar nos favoritos.</p>
+    </section>
+
+    <section class="step">
+      <h2>2. Mac</h2>
+      <ul>
+        <li><b>Safari</b> (macOS Sonoma ou mais novo): abra o site e vá em <b>Arquivo → Adicionar ao Dock</b>.</li>
+        <li><b>Chrome, Edge ou Brave</b>: o mesmo passo a passo do Windows (seção 1).</li>
+      </ul>
+    </section>
+
+    <section class="step">
+      <h2>3. Raspberry Pi</h2>
+      <p>Um Raspberry Pi ligado na TV vira um pequeno cinema independente. Recomendamos o <b>Raspberry Pi 4 ou 5</b>
+        com o <b>Raspberry Pi OS</b> (com área de trabalho). Modelos mais antigos, como o Pi 3 e o Zero 2 W,
+        podem engasgar nos vídeos em qualidade alta.</p>
+
+      <h3>Instalar como app</h3>
+      <ol>
+        <li>Abra o <b>Chromium</b>, o navegador que já vem no Raspberry Pi OS.</li>
+        <li>Entre em <a href="https://leoarteiro.github.io/satslodeon/">leoarteiro.github.io/satslodeon</a>.</li>
+        <li>Clique no ícone de instalar na barra de endereço (ou menu <b>⋮ → Instalar Satslodeon</b>) e confirme.</li>
+        <li>O ícone aparece no menu de aplicativos, em <b>Internet</b> (ou em <b>Outros</b>, dependendo da versão).</li>
+      </ol>
+
+      <h3>Modo TV: abrir sozinho em tela cheia</h3>
+      <p>Para o Raspberry Pi abrir o Satslodeon em tela cheia sempre que ligar, abra o <b>Terminal</b> e cole:</p>
+<pre><code>mkdir -p ~/.config/labwc
+echo 'chromium --kiosk https://leoarteiro.github.io/satslodeon/ &amp;' &gt;&gt; ~/.config/labwc/autostart</code></pre>
+      <p>Reinicie o Raspberry Pi. Para sair da tela cheia, use <b>Alt + F4</b>.</p>
+      <ul>
+        <li>Em versões mais antigas do Raspberry Pi OS, o comando do navegador se chama <code>chromium-browser</code> em vez de <code>chromium</code>.</li>
+        <li>Para desfazer, apague a linha do Satslodeon no arquivo <code>~/.config/labwc/autostart</code>.</li>
+        <li>Um teclado e mouse sem fio (ou o controle da TV, se ela tiver HDMI-CEC) ajudam a navegar do sofá.</li>
+      </ul>
+    </section>
+
+    <section class="step">
+      <h2>4. Atualizações</h2>
+      <p>O app instalado se atualiza sozinho: toda vez que você abre com internet, ele pega a versão mais nova do site e o catálogo de obras mais recente.
+        Não é preciso baixar nada de novo.</p>
+    </section>
+
+    <section class="step">
+      <h2>5. Bom saber</h2>
+      <ul>
+        <li><b>Compartilhamento de vídeo (P2P):</b> enquanto você assiste, o app troca pedaços do vídeo com outros espectadores.
+          Isso deixa tudo mais rápido e mais barato de manter. Só acontece com o vídeo aberto.</li>
+        <li><b>Apoiar com sats:</b> no computador, o app mostra um QR code para você pagar com a carteira Lightning do celular.
+          Se você tiver uma extensão de carteira (WebLN, como a Alby), o pagamento pode sair direto do navegador.</li>
+        <li><b>Sem conta e sem cadastro:</b> veja os detalhes em <a href="regras.html">Regras e privacidade</a>.</li>
+        <li><b>No celular Android</b>, prefira o app pelo <a href="https://zapstore.dev/apps/com.leoarteiro.satslodeon" target="_blank" rel="noopener">Zapstore</a>.</li>
+      </ul>
+    </section>
+
+    <section class="step">
+      <h2>6. Desinstalar</h2>
+      <ul>
+        <li><b>Chrome, Edge, Brave ou Chromium:</b> abra o app, clique no menu <b>⋮</b> da janela dele e escolha <b>Desinstalar Satslodeon</b>.</li>
+        <li><b>Safari no Mac:</b> arraste o ícone para fora do Dock e apague o app na pasta <b>Aplicativos</b> do seu usuário.</li>
+      </ul>
+    </section>
+
+    <section class="step">
+      <h2>7. Algo deu errado?</h2>
+      <ul>
+        <li><b>Não aparece a opção de instalar:</b> confira se está no Chrome, Edge, Brave ou Chromium e se o endereço começa com <code>https://</code>.
+          Se o app já estiver instalado, o navegador mostra <b>“Abrir no app”</b> no lugar.</li>
+        <li><b>O vídeo demora ou trava:</b> espere alguns segundos (o app procura o servidor mais rápido) ou tente outra obra.
+          No Raspberry Pi, prefira cabo de rede ao Wi-Fi.</li>
+        <li><b>Conte para a gente:</b> <a href="opiniao.html">dê sua opinião sobre o beta</a>, sem precisar de conta.</li>
+      </ul>
+    </section>
+  </div>
+  <script>
+    // Chrome-like browsers fire this when the site can be installed; show a one-click button.
+    let installPrompt = null;
+    const btn = document.getElementById("install-now");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      installPrompt = e;
+      btn.style.display = "inline-block";
+    });
+    btn.addEventListener("click", async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      btn.style.display = "none";
+    });
+    window.addEventListener("appinstalled", () => {
+      btn.style.display = "none";
+      document.getElementById("installed-msg").style.display = "block";
+    });
+  </script>
+</body>
+</html>

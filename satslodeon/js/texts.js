@@ -44,4 +44,5 @@ export const T = {
   getAppZapstore: "Instalar pelo Zapstore",
   getAppZapstoreDetail: "recebe as atualizações sozinho",
   getAppApk: (version) => `Baixar o APK (${version})`,
+  installDesktopLink: "💻 Instalar no computador ou Raspberry Pi",
 };
