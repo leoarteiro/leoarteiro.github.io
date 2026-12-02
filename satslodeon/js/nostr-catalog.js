@@ -2,9 +2,10 @@
 // project key, with the catalog JSON as content. Each new publication replaces the previous one, so
 // readers ask several relays and keep the newest event with a valid signature from that key.
 import { verifyEvent, nip19Decode } from "../vendor/nostr-tools.min.mjs";
+import { CONFIG } from "./config.js";
 
-// Only catalogs signed by this key are accepted. Changing it requires a new APK.
-export const CATALOG_NPUB = "npub1k8jvsg4aqujwkfeahwex4zvvjlafwy2xq2rlrd5688qpegvprd0qdxum79";
+// Only catalogs signed by this key are accepted (set in config.js). Changing it requires a new APK.
+export const CATALOG_NPUB = CONFIG.catalogNpub;
 export const CATALOG_KIND = 30078;
 export const CATALOG_D_TAG = "satslodeon-catalog";
 export const CATALOG_RELAYS = [

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121212">
+  <title>Crie o seu · Satslodeon</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .wrap { max-width: 640px; margin: 0 auto; padding: 16px 16px 48px; }
+    .step { background: var(--surface); border-radius: var(--radius); padding: 16px; margin-top: 14px; }
+    .step h2 { margin: 0 0 8px; font-size: 17px; }
+    .step p, .step li { color: var(--muted); font-size: 15px; line-height: 1.5; }
+    .step p { margin: 0 0 10px; }
+    .step ul, .step ol { margin: 0 0 10px; padding-left: 20px; }
+    .step li { margin-bottom: 6px; }
+    .step b { color: var(--text); }
+    .notice { border-left: 4px solid var(--accent); }
+    code { word-break: break-all; }
+    a { color: var(--accent); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
+    .actions .btn { text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="./">← Voltar ao Satslodeon</a>
+    <h1>Crie o seu próprio cinema</h1>
+    <p style="color:var(--muted)">O Satslodeon é uma vitrine de cinema e animação independentes com apoio em sats. O site é <b>código aberto</b>:
+      qualquer pessoa pode fazer uma cópia, dar outro nome, montar o próprio catálogo de obras e receber os apoios na própria carteira.
+      Um coletivo, um cineclube, uma escola de animação ou um único artista podem ter o seu.</p>
+
+    <section class="step notice">
+      <h2>Comece pelo modelo</h2>
+      <p>O modelo tem o site pronto e um <b>guia passo a passo</b>. Com uma conta grátis no GitHub, seu cinema fica no ar
+        em poucos minutos, sem instalar nada no computador.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/leoarteiro/satslodeon-modelo" target="_blank" rel="noopener">Abrir o modelo no GitHub</a>
+        <a href="https://github.com/leoarteiro/satslodeon-modelo#readme" target="_blank" rel="noopener">Ler o guia completo</a>
+      </div>
+    </section>
+
+    <section class="step">
+      <h2>O que você precisa</h2>
+      <ul>
+        <li><b>Uma conta no GitHub</b> (grátis), onde o site fica hospedado. Também dá para hospedar num Raspberry Pi ou em outro servidor.</li>
+        <li><b>Uma carteira Lightning com Lightning Address</b> (algo como <code>voce@carteira.com</code>), para receber os apoios em sats.</li>
+        <li><b>Obras que você pode exibir:</b> suas, de quem autorizou, ou com licença livre (Creative Commons, domínio público).</li>
+        <li><b>Opcional: uma chave Nostr</b> para o projeto, com uma extensão de navegador (como Alby ou nos2x) ou o app Amber no celular.
+          Com ela, você envia vídeos para os servidores Blossom e atualiza o catálogo sem mexer no GitHub.</li>
+      </ul>
+    </section>
+
+    <section class="step">
+      <h2>Como funciona, em quatro passos</h2>
+      <ol>
+        <li><b>Copie o modelo:</b> no GitHub, clique em <b>Use this template</b> e depois ligue o <b>GitHub Pages</b>. Seu site ganha um endereço próprio.</li>
+        <li><b>Dê a sua cara:</b> troque o nome, a frase e os textos no arquivo <code>js/config.js</code>; o ícone em <code>icon.svg</code>;
+          e escreva as suas regras em <code>regras.html</code>.</li>
+        <li><b>Monte o catálogo:</b> envie os vídeos e as capas pela página <code>upload.html</code> do seu site. Ela gera o trecho pronto
+          para colar no <code>catalog.json</code>, junto com a sua Lightning Address e a meta de arrecadação.</li>
+        <li><b>Publique no Nostr (opcional):</b> pela página <code>publicar-catalogo.html</code>, o catálogo é assinado pela sua chave
+          e chega a quem assiste na hora, sem publicar o site de novo.</li>
+      </ol>
+      <p>Seu cinema roda com as mesmas peças do Satslodeon: vídeos no Blossom, troca de vídeo entre espectadores (P2P),
+        apoio Lightning por QR code ou extensão, e instalação como app no computador e no Raspberry Pi.</p>
+    </section>
+
+    <section class="step">
+      <h2>Licença: AGPL-3.0</h2>
+      <p>Você pode usar, copiar e modificar o código à vontade, inclusive para fins comerciais. A condição: se você <b>mudar o código</b> e colocar o site no ar,
+        o código modificado tem de ficar disponível para quem usa, sob a mesma licença. O modelo já traz um link de “código-fonte” para isso.
+        Assim as melhorias voltam para todo mundo.</p>
+      <p>O aplicativo para Android ainda não faz parte do modelo. Ele será aberto depois de mais testes.</p>
+    </section>
+
+    <section class="step" data-source-block>
+      <h2>Código-fonte deste site</h2>
+      <p><a data-source-url href="https://github.com/leoarteiro/satslodeon-modelo" target="_blank" rel="noopener">Ver o código-fonte</a> (AGPL-3.0).</p>
+    </section>
+  </div>
+  <script type="module" src="js/brand.js"></script>
+</body>
+</html>

@@ -3,6 +3,7 @@
 import { generateSecretKey, wrapEvent } from "../vendor/nostr-dm.min.mjs";
 import { INBOX_RELAYS, catalogPubkey } from "./nostr-catalog.js";
 import { sendToRelay } from "./nostr-relay.js";
+import { CONFIG } from "./config.js";
 
 const $ = (id) => document.getElementById(id);
 const picked = (name) => document.querySelector(`input[name="${name}"]:checked`)?.value || "—";
@@ -21,7 +22,7 @@ function techInfo() {
 
 function message() {
   return [
-    "Opinião sobre o Satslodeon (beta)",
+    `Opinião sobre o ${CONFIG.appName} (beta)`,
     "",
     `Como usou: ${picked("how")}`,
     `Os vídeos tocaram: ${picked("play")}`,
@@ -51,7 +52,7 @@ $("form").onsubmit = async (e) => {
   $("send").disabled = true;
   $("status").className = "";
   $("status").textContent = "Enviando…";
-  const event = wrapEvent(generateSecretKey(), { publicKey: catalogPubkey() }, message(), "Opinião sobre o Satslodeon");
+  const event = wrapEvent(generateSecretKey(), { publicKey: catalogPubkey() }, message(), `Opinião sobre o ${CONFIG.appName}`);
   const results = await Promise.all(INBOX_RELAYS.map((url) => sendToRelay(url, event)));
   if (results.some((r) => r.ok)) {
     $("form").reset();

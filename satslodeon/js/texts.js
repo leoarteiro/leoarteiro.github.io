@@ -1,16 +1,17 @@
 // User-facing strings (pt-BR). Keep UI text here, never inline in the code.
+// What changes from one copy of the app to another (name, notice, donation text) lives in config.js.
+import { CONFIG } from "./config.js";
+
 export const T = {
-  appName: "Satslodeon",
-  tagline: "Cinema e animação independentes, mantidos por quem assiste",
-  testNotice: "🛠️ Versão web em fase de testes",
-  testNoticeDetail: "Os vídeos vêm do Blossom (rede Nostr) quando disponíveis; senão, da hospedagem antiga.",
+  appName: CONFIG.appName,
+  tagline: CONFIG.tagline,
   productions: "Produções",
   watch: "Assistir",
   back: "Voltar",
   support: "⚡ Apoiar com sats",
   raised: (raised, target) => `${raised.toLocaleString("pt-BR")} de ${target.toLocaleString("pt-BR")} sats`,
   donateTitle: "Apoiar com sats",
-  donateIntro: "Sua doação vai direto para a carteira Lightning do projeto. Em teste: o próximo filme a ser produzido ainda será definido; até lá, os apoios mantêm o Satslodeon no ar (servidores e desenvolvimento).",
+  donateIntro: CONFIG.donateIntro,
   amount: "Valor (sats)",
   name: "Seu nome (opcional)",
   message: "Mensagem (opcional)",
@@ -45,4 +46,5 @@ export const T = {
   getAppZapstoreDetail: "recebe as atualizações sozinho",
   getAppApk: (version) => `Baixar o APK (${version})`,
   installDesktopLink: "💻 Instalar no computador ou Raspberry Pi",
+  createOwnLink: "🎬 Crie o seu próprio cinema (código aberto)",
 };

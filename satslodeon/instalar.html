@@ -45,7 +45,7 @@
       <h2>1. Windows, Linux ou Chromebook</h2>
       <p>Use o <b>Chrome</b>, o <b>Edge</b> ou o <b>Brave</b>.</p>
       <ol>
-        <li>Abra <a href="https://leoarteiro.github.io/satslodeon/">leoarteiro.github.io/satslodeon</a>.</li>
+        <li>Abra <a data-site-url href="./">o endereço deste site</a>.</li>
         <li>Na barra de endereço, à direita, clique no ícone de <b>instalar</b> (um monitor com uma seta).
           Se não encontrar, abra o menu <b>⋮</b> e procure <b>“Transmitir, salvar e compartilhar” → “Instalar página como app”</b>
           (no Edge: <b>Aplicativos → Instalar este site como um aplicativo</b>).</li>
@@ -71,7 +71,7 @@
       <h3>Instalar como app</h3>
       <ol>
         <li>Abra o <b>Chromium</b>, o navegador que já vem no Raspberry Pi OS.</li>
-        <li>Entre em <a href="https://leoarteiro.github.io/satslodeon/">leoarteiro.github.io/satslodeon</a>.</li>
+        <li>Entre em <a data-site-url href="./">o endereço deste site</a>.</li>
         <li>Clique no ícone de instalar na barra de endereço (ou menu <b>⋮ → Instalar Satslodeon</b>) e confirme.</li>
         <li>O ícone aparece no menu de aplicativos, em <b>Internet</b> (ou em <b>Outros</b>, dependendo da versão).</li>
       </ol>
@@ -79,7 +79,7 @@
       <h3>Modo TV: abrir sozinho em tela cheia</h3>
       <p>Para o Raspberry Pi abrir o Satslodeon em tela cheia sempre que ligar, abra o <b>Terminal</b> e cole:</p>
 <pre><code>mkdir -p ~/.config/labwc
-echo 'chromium --kiosk https://leoarteiro.github.io/satslodeon/ &amp;' &gt;&gt; ~/.config/labwc/autostart</code></pre>
+echo 'chromium --kiosk <span data-site-href>https://endereco-deste-site/</span> &amp;' &gt;&gt; ~/.config/labwc/autostart</code></pre>
       <p>Reinicie o Raspberry Pi. Para sair da tela cheia, use <b>Alt + F4</b>.</p>
       <ul>
         <li>Em versões mais antigas do Raspberry Pi OS, o comando do navegador se chama <code>chromium-browser</code> em vez de <code>chromium</code>.</li>
@@ -102,7 +102,6 @@ echo 'chromium --kiosk https://leoarteiro.github.io/satslodeon/ &amp;' &gt;&gt; 
         <li><b>Apoiar com sats:</b> no computador, o app mostra um QR code para você pagar com a carteira Lightning do celular.
           Se você tiver uma extensão de carteira (WebLN, como a Alby), o pagamento pode sair direto do navegador.</li>
         <li><b>Sem conta e sem cadastro:</b> veja os detalhes em <a href="regras.html">Regras e privacidade</a>.</li>
-        <li><b>No celular Android</b>, prefira o app pelo <a href="https://zapstore.dev/apps/com.leoarteiro.satslodeon" target="_blank" rel="noopener">Zapstore</a>.</li>
       </ul>
     </section>
 
@@ -146,5 +145,6 @@ echo 'chromium --kiosk https://leoarteiro.github.io/satslodeon/ &amp;' &gt;&gt; 
       document.getElementById("installed-msg").style.display = "block";
     });
   </script>
+  <script type="module" src="js/brand.js"></script>
 </body>
 </html>

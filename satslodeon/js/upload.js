@@ -1,5 +1,6 @@
 import { sha256Hex, authHeader, checkUpload, upload, mirror, hasBlob } from "./blossom.js";
 import { createTorrentFile } from "./p2p.js";
+import { CONFIG } from "./config.js";
 
 const $ = (id) => document.getElementById(id);
 let items = []; // [{ file, hash }] — several files can go with a single signature
@@ -91,7 +92,7 @@ $("send").onclick = async () => {
     for (const [n, batch] of batches.entries()) {
       const hashes = batch.flatMap((i) => [i.hash, i.torrentHash]).filter(Boolean);
       const names = batch.map((i) => i.file.name).join(", ");
-      const auth = await authHeader("upload", hashes, `Satslodeon: enviar ${names}`.slice(0, 300));
+      const auth = await authHeader("upload", hashes, `${CONFIG.appName}: enviar ${names}`.slice(0, 300));
       batch.forEach((i) => (i.auth = auth));
       signLine.textContent = `Assinando… ${n + 1}/${batches.length}`;
     }

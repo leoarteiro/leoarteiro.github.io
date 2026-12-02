@@ -1,4 +1,5 @@
 import { T } from "./texts.js";
+import { CONFIG } from "./config.js";
 import { resolveSources } from "./blossom.js";
 import { p2pSupported, playTorrent } from "./p2p.js";
 import { playHls } from "./hls-player.js";
@@ -60,23 +61,25 @@ function renderHome() {
       el("div", { className: "info" }, el("b", {}, work.title), el("small", {}, work.description)));
   });
 
-  const { raisedSats, targetSats, label } = catalog.goal;
+  const { raisedSats = 0, targetSats = 1, label = "" } = catalog.goal ?? {};
   const pct = Math.min(100, (raisedSats / targetSats) * 100);
   const bar = el("div", { className: "bar", role: "progressbar", ariaValueNow: String(raisedSats), ariaValueMax: String(targetSats) });
   bar.append(el("i", { style: `width:${pct}%` }));
 
   app.replaceChildren(el("div", { className: "home" },
     el("header", { className: "header" },
-      el("h1", {}, "Sats", el("span", {}, "lodeon")), el("p", {}, T.tagline)),
-    el("div", { className: "notice" }, T.testNotice, el("small", {}, T.testNoticeDetail)),
+      el("h1", {}, CONFIG.logo[0], CONFIG.logo[1] ? el("span", {}, CONFIG.logo[1]) : null), el("p", {}, T.tagline)),
+    CONFIG.notice ? el("div", { className: "notice" }, CONFIG.notice.title, el("small", {}, CONFIG.notice.detail)) : null,
     el("h2", { className: "section-title" }, T.productions),
     el("div", { className: "works" }, ...cards),
     getAppBox(),
     isNativeApp ? null : el("a", { className: "footer-link", href: "instalar.html" }, T.installDesktopLink),
-    el("a", { className: "footer-link", href: "opiniao.html" }, T.feedbackLink),
-    el("a", { className: "footer-link", href: "publicar-obra.html" }, T.publishWorkLink),
+    CONFIG.catalogNpub ? el("a", { className: "footer-link", href: "opiniao.html" }, T.feedbackLink) : null,
+    CONFIG.publishWorkPage ? el("a", { className: "footer-link", href: CONFIG.publishWorkPage }, T.publishWorkLink) : null,
     el("a", { className: "footer-link", href: "regras.html" }, T.rulesLink),
-    el("div", { className: "goal" }, el("div", { className: "goal-inner" },
+    el("a", { className: "footer-link", href: "crie-o-seu.html" }, T.createOwnLink),
+    // Without a Lightning Address there is nowhere to send support, so the goal bar is hidden.
+    !catalog.lightningAddress || !catalog.goal ? null : el("div", { className: "goal" }, el("div", { className: "goal-inner" },
       el("p", {}, label), bar,
       el("div", { className: "row" },
         el("small", {}, T.raised(raisedSats, targetSats)),
@@ -93,7 +96,7 @@ function renderFeed(startIndex) {
     const slide = el("section", { className: "slide" }, video,
       el("div", { className: "overlay" },
         el("h2", {}, work.title), el("p", {}, work.description), views,
-        el("button", { className: "btn", onclick: openDonate }, T.support), src));
+        catalog.lightningAddress ? el("button", { className: "btn", onclick: openDonate }, T.support) : null, src));
     trackViews(video, work, catalog.stats, isNativeApp);
     // Shown once the slide is first loaded; hidden when the counter can't be reached.
     slide.showViews = async () => {
@@ -287,7 +290,7 @@ function route() {
 // and Blossom hashes reach phones without a new APK. The signed copy on Nostr comes first;
 // GitHub Pages is the backup.
 const NOSTR_TIMEOUT_MS = 4000;
-const REMOTE_CATALOG_URL = "https://leoarteiro.github.io/satslodeon/catalog.json";
+const REMOTE_CATALOG_URL = CONFIG.remoteCatalogUrl;
 const REMOTE_TIMEOUT_MS = 5000;
 
 async function fetchCatalog(url, timeoutMs) {
@@ -335,7 +338,7 @@ async function loadCatalog(isNativeApp) {
   } catch (e) {
     console.warn("Nostr catalog unavailable:", e);
   }
-  if (isNativeApp) {
+  if (isNativeApp && REMOTE_CATALOG_URL) {
     try {
       return absolutizeFallbacks(await fetchCatalog(REMOTE_CATALOG_URL, REMOTE_TIMEOUT_MS), REMOTE_CATALOG_URL);
     } catch (e) {

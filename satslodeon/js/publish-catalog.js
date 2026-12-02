@@ -1,6 +1,7 @@
 import { npubEncode, verifyEvent } from "../vendor/nostr-tools.min.mjs";
 import { sha256Hex, authHeader, upload, hasBlob } from "./blossom.js";
 import { sendToRelay, fetchEvents } from "./nostr-relay.js";
+import { CONFIG } from "./config.js";
 import {
   CATALOG_KIND, CATALOG_D_TAG, CATALOG_RELAYS, INBOX_RELAYS, catalogPubkey, fetchNostrCatalog,
 } from "./nostr-catalog.js";
@@ -30,7 +31,7 @@ async function loadCatalogFile() {
 let content = await loadCatalogFile();
 
 if (!projectKey) {
-  line("compare", "A chave do projeto ainda não está definida (CATALOG_NPUB em js/nostr-catalog.js).", "bad");
+  line("compare", "A chave do projeto ainda não está definida (catalogNpub em js/config.js).", "bad");
 } else {
   line("compare", `Chave do projeto: ${short(npubEncode(projectKey))}`);
   fetchNostrCatalog(5000).then(({ catalog: current, event, relays }) => {
@@ -50,7 +51,7 @@ function connected(pubkey, how) {
   const npub = npubEncode(pubkey);
   connectedKey = pubkey;
   if (!projectKey) {
-    $("who").innerHTML = `Conectado (${how}): <code>${npub}</code><br>Esta é a npub que vai em <code>CATALOG_NPUB</code>, se esta for a chave do projeto.`;
+    $("who").innerHTML = `Conectado (${how}): <code>${npub}</code><br>Esta é a npub que vai em <code>catalogNpub</code> (arquivo <code>js/config.js</code>), se esta for a chave do projeto.`;
   } else if (pubkey !== projectKey) {
     $("who").textContent = `Conectado com outra chave (${short(npub)}). Escolha a chave do projeto e conecte de novo.`;
     connectedKey = null;
@@ -92,7 +93,7 @@ $("connectAmber").onclick = async () => {
     clientPubkey: getPublicKey(sk), relays: CONNECT_RELAYS, secret: Math.random().toString(36).slice(2, 12),
     perms: [`sign_event:${CATALOG_KIND}`, "sign_event:0", "sign_event:24242", "sign_event:15128", "sign_event:10002",
       "sign_event:10050", "nip44_decrypt"],
-    name: "Satslodeon (publicação)",
+    name: `${CONFIG.appName} (publicação)`,
   });
   $("amber").hidden = false;
   $("amberQr").replaceChildren();
@@ -143,7 +144,7 @@ $("publish").onclick = async () => {
   $("publish").disabled = true;
   content = await loadCatalogFile();
   const event = await signAndSend({
-    kind: CATALOG_KIND, tags: [["d", CATALOG_D_TAG], ["alt", "Catálogo de obras do Satslodeon"]], content,
+    kind: CATALOG_KIND, tags: [["d", CATALOG_D_TAG], ["alt", `Catálogo de obras do ${CONFIG.appName}`]], content,
   }, CATALOG_RELAYS, "log");
   // Read it back the same way the app does.
   if (event) {
@@ -304,7 +305,7 @@ $("publishSite").onclick = async () => {
     for (let i = 0; i < needed.length; i += HASH_BATCH) {
       const batch = needed.slice(i, i + HASH_BATCH);
       if (signer === amberSigner) line("siteLog", `Aprove no Amber a autorização de envio ${i / HASH_BATCH + 1} de ${Math.ceil(needed.length / HASH_BATCH)}…`);
-      const header = await authHeader("upload", batch.map((f) => f.hash), "Satslodeon: arquivos do site", sign);
+      const header = await authHeader("upload", batch.map((f) => f.hash), `${CONFIG.appName}: arquivos do site`, sign);
       for (const f of batch) auths.set(f.hash, header);
     }
   } catch (e) {
@@ -351,7 +352,7 @@ $("publishSite").onclick = async () => {
   const event = await signAndSend({
     kind: SITE_KIND,
     tags: [...pathTags, ["x", await aggregateHash(pathTags), "aggregate"], ...complete.map((s) => ["server", s]),
-      ["title", "Satslodeon"], ["description", "Cinema e animação independentes, mantidos por quem assiste"]],
+      ["title", CONFIG.appName], ["description", CONFIG.tagline]],
     content: "",
   }, PROFILE_RELAYS, "siteLog", false);
   if (event) {
